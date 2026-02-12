@@ -1,0 +1,61 @@
+Login:
+POST: http://localhost:3000/auth/login
+
+Body:
+{
+    "email":"alex123@gmail.com",
+    "password": "123456"
+}
+
+Response in JSON:
+{
+    "message": "OTP sent",
+    "loginSessionId": "hsbxm8"
+}
+ -----------------------------------------------------------
+ Verify Otp:
+POST: http://localhost:3000/auth/verify-otp
+
+Body:
+{
+    "loginSessionId":"ntzo1",
+    "otp": "112432"
+}
+
+Response in JSON:
+{
+    "message": "OTP verified",
+    "sessionId": "ntzo1"
+}
+
+ -----------------------------------------------------------
+ Token:
+POST: http://localhost:3000/auth/token
+
+Header:
+Cookie | sessionToken=hsbxm8
+
+Response in JSON:
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsZXgxMjNAZ21haWwuY29tIiwic2Vzc2lvbklkIjoiaHNieG04IiwiaWF0IjoxNzcwODgyNjgxLCJleHAiOjE3NzA4ODM1ODF9.mLSc--zfr0-hLxjeyU8dWr6DoINVLHirbb0oW6-x3II",
+    "expires_in": 900
+}
+ -----------------------------------------------------------
+ Protected:
+GET: http://localhost:3000/protected
+
+Header:
+Authorization | Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.    eyJlbWFpbCI6ImFsZXgxMjNAZ21haWwuY29tIiwic2Vzc2lvbklkIjoiaHNieG04IiwiaWF0IjoxNzcwODgyNjgxLCJleHAiOjE3NzA4ODM1ODF9.mLSc--zfr0-hLxjeyU8dWr6DoINVLHirbb0oW6-x3II
+
+Response in JSON:
+{
+    "message": "Access granted",
+    "user": {
+        "email": "alex123@gmail.com",
+        "sessionId": "hsbxm8",
+        "iat": 1770882681,
+        "exp": 1770883581
+    },
+    "success_flag": "FLAG-YWxleDEyM0BnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="
+}
+
